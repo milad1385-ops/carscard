@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    <title>CarsCard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Exo+2:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <style>
+        /* Hide Scrollbar */
+::-webkit-scrollbar {
+    display: none;
+}
+
+html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Body */
+body {
+    background-color: #000;
+    color: #fff;
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Exo 2", sans-serif;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Navbar */
+.navbar {
+    width: calc(100% - 40px);
+    height: 80px;
+    margin: 20px auto;
+
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 25px;
+    box-sizing: border-box;
+
+    transition: background-color 0.4s ease, border 0.4s ease;
+}
+
+/* Navbar Title */
+.navbar .bitcount-single {
+    font-family: "Bitcount Single", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+    margin: 0;
+}
+
+body.light-mode .navbar .bitcount-single {
+    color: #111;
+}
+
+/* Theme Button */
+.my-btn {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.my-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.08);
+}
+
+.my-btn:active {
+    transform: scale(0.95);
+}
+
+/* Material Icons */
+.material-symbols-rounded {
+    font-family: "Material Symbols Rounded";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 32px;
+    display: inline-block;
+    line-height: 1;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Smooth Theme Transition */
+body, .navbar, .my-btn {
+    transition: background-color 0.4s ease, color 0.4s ease, border 0.4s ease;
+}
+
+/* Light Mode */
+body.light-mode {
+    background-color: #f5f5f5;
+    color: #111;
+}
+
+body.light-mode .navbar {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .my-btn {
+    background: rgba(0, 0, 0, 0.06);
+    color: #111;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .my-btn:hover {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+/* Main Content */
+main {
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+/* ========================= */
+/* Search Bar */
+/* ========================= */
+
+@property --light-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.search-bar {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(500px, calc(100% - 32px));
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 10px 0 22px;
+    box-sizing: border-box;
+
+    border-radius: 50px;
+
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid transparent;
+
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 2000;
+}
+
+/* Animated Border Lights */
+.search-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+
+    background: conic-gradient(
+    from var(--light-angle),
+    transparent 0%,
+    transparent 33%,
+    rgba(255,255,255,0.2) 36%,
+    white 40%,
+    rgba(255,255,255,0.2) 44%,
+    transparent 47%,
+    transparent 73%,
+    rgba(255,255,255,0.2) 76%,
+    white 80%,
+    rgba(255,255,255,0.2) 84%,
+    transparent 87%,
+    transparent 100%
+);
+
+    -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+
+    animation: border-spin 4s linear infinite;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Continuous Rotation */
+@keyframes border-spin {
+    to {
+        --light-angle: 360deg;
+    }
+}
+
+/* Input */
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: white;
+    font-family: "Exo 2", sans-serif;
+    font-size: 16px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.search-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Search Button */
+.search-bar button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    position: relative;
+    z-index: 2;
+}
+
+.search-bar button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+.search-bar button:active {
+    transform: scale(0.95);
+}
+
+/* Search Light Mode */
+body.light-mode .search-bar {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .search-bar input {
+    color: #111;
+}
+
+body.light-mode .search-bar input::placeholder {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+body.light-mode .search-bar button {
+    color: #111;
+    background: rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .navbar {
+        width: calc(100% - 24px);
+        height: 65px;
+        margin: 12px auto;
+
+        padding: 0 15px;
+        border-radius: 20px;
+    }
+
+    .navbar .bitcount-single {
+        font-size: 24px;
+    }
+
+    .my-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .material-symbols-rounded {
+        font-size: 28px;
+    }
+
+    main {
+        padding: 0 16px;
+    }
+
+    .search-bar {
+        bottom: 18px;
+        height: 55px;
+        padding-left: 18px;
+    }
+
+    .search-bar button {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Gallery */
+
+.gallery {
+    margin-top: 40px;
+}
+
+.gallery-title {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.album-item {
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: transform 0.3s ease;
+}
+
+.album-item:hover {
+    transform: translateY(-5px);
+}
+
+.album-item img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.album-item h3 {
+    padding: 0 15px;
+}
+
+body.light-mode .album-item {
+    background: rgba(0,0,0,0.04);
+    border-color: rgba(0,0,0,0.1);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .album-item img {
+        height: 160px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <h1 class="bitcount-single">HEGZA</h1>
+
+        <button class="my-btn" id="theme-toggle" aria-label="Toggle theme">
+            <span class="material-symbols-rounded">clear_day</span>
+        </button>
+    </header>
+
+    <!-- Theme Script -->
+    <script>
+        const themeBtn = document.getElementById("theme-toggle");
+        const themeIcon = themeBtn.querySelector(".material-symbols-rounded");
+
+        themeBtn.addEventListener("click", () => {
+            document.body.classList.toggle("light-mode");
+
+            if (document.body.classList.contains("light-mode")) {
+                themeIcon.textContent = "dark_mode";
+            } else {
+                themeIcon.textContent = "clear_day";
+            }
+        });
+    </script>
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="gallery">
+
+    <div class="gallery-grid">
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuuKECzX97-7qofdpEqi7DWsMgxHlc7CkclDBU0u4hcjOzb6XGkrKZP34&s=10" alt="BMW">
+            <h3>BMW</h3>
+        </div>
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWKm6sAEuQ0qPM9Z0U0C9kSHhIizww-nav_wTmoa5uHyVxDM5Q8YwMv_pz&s=10" alt="Porsche">
+            <h3>Porsche</h3>
+        </div>
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEFWGQ_Aa6ouz0OyTHKWcyvZmbNCyxH0GiSM_JclT381hkhXa88sKgiNs&s=10" alt="Mercedes">
+            <h3>Mercedes benz</h3>
+        </div>
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4gz65cz_N9Cz-oB0MGE8N8AtjNx3-4zG9TDwlYdF6tlJCrsVLBl5Yk9I&s=10" alt="McLaren">
+            <h3>McLaren</h3>
+        </div>
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqw3IO2_Rv1Z4jHdvKOtDKZYghLlakISDHRlpjXu0-gQ-Xi-0I7FaFbHM1&s=10" alt="Bugatti">
+            <h3>Bugatti</h3>
+        </div>
+
+    </div>
+</section>
+    </main>
+
+    <form class="search-bar" id="site-search">
+
+    <input type="text" id="search-input" placeholder="Search anything..." autocomplete="off">
+
+    <button type="submit" aria-label="Search">
+        <span class="material-symbols-rounded">search</span>
+    </button>
+
+</form>
+
+<script>
+    const searchForm = document.getElementById("site-search");
+    const searchInput = document.getElementById("search-input");
+
+    const content = document.querySelectorAll(
+        "main > h1, main > h2, main > h3, main > p, .album-item"
+    );
+
+    searchForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        filterContent();
+    });
+
+    searchInput.addEventListener("input", filterContent);
+
+    function filterContent() {
+        const query = searchInput.value.trim().toLowerCase();
+
+        content.forEach(element => {
+            const text = element.textContent.toLowerCase();
+
+            element.style.display = text.includes(query) ? "" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>
