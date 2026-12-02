@@ -420,6 +420,59 @@ body.light-mode .album-item {
     border-radius: 50%;
 }
 
+.country-bar {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 10px 0 20px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.country-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.country-btn {
+    flex-shrink: 0;
+    padding: 10px 22px;
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+
+    color: white;
+    font-family: "Exo 2", sans-serif;
+    font-size: 15px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.country-btn:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.country-btn.active {
+    background: white;
+    color: black;
+    border-color: white;
+}
+
+/* Light Mode */
+body.light-mode .country-btn {
+    background: rgba(0,0,0,0.05);
+    color: #111;
+    border-color: rgba(0,0,0,0.1);
+}
+
+body.light-mode .country-btn.active {
+    background: #111;
+    color: white;
+    border-color: #111;
+}
+
     </style>
 </head>
 
@@ -456,36 +509,129 @@ body.light-mode .album-item {
 
         <section class="gallery">
 
+            <div class="country-bar">
+    <button class="country-btn active" data-country="all">All</button>
+    <button class="country-btn" data-country="Germany">Germany</button>
+    <button class="country-btn" data-country="France">France</button>
+    <button class="country-btn" data-country="Italy">Italy</button>
+    <button class="country-btn" data-country="Japan">Japan</button>
+    <button class="country-btn" data-country="USA">USA</button>
+    <button class="country-btn" data-country="UK">UK</button>
+    <button class="country-btn" data-country="South Korea">South Korea</button>
+    <button class="country-btn" data-country="Sweden">Sweden</button>
+    <button class="country-btn" data-country="China">China</button>
+</div>
+
     <div class="gallery-grid">
 
-        <div class="album-item">
+        <div class="album-item" data-country="Germany">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuuKECzX97-7qofdpEqi7DWsMgxHlc7CkclDBU0u4hcjOzb6XGkrKZP34&s=10" alt="BMW">
             <h3>BMW</h3>
         </div>
 
-        <div class="album-item">
+        <div class="album-item" data-country="Germany">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWKm6sAEuQ0qPM9Z0U0C9kSHhIizww-nav_wTmoa5uHyVxDM5Q8YwMv_pz&s=10" alt="Porsche">
             <h3>Porsche</h3>
         </div>
 
-        <div class="album-item">
+        <div class="album-item" data-country="Germany">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEFWGQ_Aa6ouz0OyTHKWcyvZmbNCyxH0GiSM_JclT381hkhXa88sKgiNs&s=10" alt="Mercedes">
             <h3>Mercedes benz</h3>
         </div>
 
-        <div class="album-item">
+        <div class="album-item" data-country="UK">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4gz65cz_N9Cz-oB0MGE8N8AtjNx3-4zG9TDwlYdF6tlJCrsVLBl5Yk9I&s=10" alt="McLaren">
             <h3>McLaren</h3>
         </div>
 
-        <div class="album-item">
+        <div class="album-item" data-country="France">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqw3IO2_Rv1Z4jHdvKOtDKZYghLlakISDHRlpjXu0-gQ-Xi-0I7FaFbHM1&s=10" alt="Bugatti">
             <h3>Bugatti</h3>
         </div>
 
-        <div class="album-item">
+        <div class="album-item" data-country="Italy">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiCwp9Var0Vax3fBL9HqF95Jg3se6FtO_A276KVfufyJiqYpj4ZALOI4an&s=10" alt="Lamborgini">
             <h3>Lamborgini</h3>
+        </div>
+
+        <div class="album-item" data-country="Italy">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpy6Hjs_ZH-XdPd291uHWkXldqiyUF6-5DQ6iPUverjw&s=10" alt="Ferrari">
+            <h3>Ferrari</h3>
+        </div>
+
+        <div class="album-item" data-country="UK">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXTPD0oM3VBa4pRQ0huUH3kao6X57oLhaxJL83-y9TtQ&s=10" alt="Aston Martin">
+            <h3>Aston Martin</h3>
+        </div>
+
+        <div class="album-item" data-country="Japan">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd-adXuYW6ejXtcsz-ANUrja6Ls98LgGe_ThET5qiLaJHrWvq7bnrCOuo&s=10" alt="Toyota">
+            <h3>Toyota</h3>
+        </div>
+
+        <div class="album-item" data-country="Japan">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRraeK00Rw7199hG9p5az3ubNZxluwxZm59VfmnEihHZuBvR_4rNraUTPE&s=10" alt="Mitsubishi">
+            <h3>Mitsubishi</h3>
+        </div>
+
+        <div class="album-item" data-country="Japan">
+            <img src="https://strapi.aimlogic.com/media/2024/Subaru/Impreza/2024SubaruImpreza-exterior-01.jpg" alt="Subaru">
+            <h3>Subaru</h3>
+        </div>
+
+        <div class="album-item" data-country="Sweden">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYdhwT654FB8_yvI21MJICL8N5Oifje5No4h5amXIY_lZbPnFzSg_j9HBt&s=10" alt="Volvo">
+            <h3>Volvo</h3>
+        </div>
+
+        <div class="album-item" data-country="USA">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-tzgCfz1wC2dl7CIzEKLarKwEDfJCZeP8S-b5Yi2mJkzh1d6uyeQfhZcR&s=10" alt="Tesla">
+            <h3>Tesla</h3>
+        </div>
+
+        <div class="album-item" data-country="Germany">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEdjZzshT7oqstD5g_Ten1Xhu7kHvAQMonCzSpHQoymR-37CuY4BSOgcw&s=10" alt="Volkswagen">
+            <h3>Volkswagen</h3>
+        </div>
+
+        <div class="album-item" data-country="USA">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMiyS2XkBsDk3ExhBsGlvyRw6cx1uoR0egygAXrSjQjycK9f5rrP_H3k4&s=10" alt="Dodge">
+            <h3>Dodge</h3>
+        </div>
+
+        <div class="album-item" data-country="USA">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIciQkdcOQRskJBf94-fQ_TfWOm965j0hGb7au5mx9eA&s=10" alt="Chevrolet">
+            <h3>Chevrolet</h3>
+        </div>
+
+        <div class="album-item" data-country="France">
+            <img src="https://imgcdn.zigwheels.my/large/gallery/exterior/35/2089/peugeot-408-2024-42443.jpg" alt="Peugeot">
+            <h3>Peugeot</h3>
+        </div>
+
+        <div class="album-item" data-country="South Korea">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Vu0NBDfwwrRYwC0eCgGx5yBPE3DCBRqNh1VZWD_QuQ&s=10" alt="Hyundai">
+            <h3>Hyundai</h3>
+        </div>
+
+        <div class="album-item" data-country="China">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpnS20z2Uanh0kkUq3F-c-qkj_pIhzdIISTZrsSESBRg&s=10" alt="BYD">
+            <h3>BYD</h3>
+        </div>
+
+        <div class="album-item" data-country="South Korea">
+            <img src="https://autopapa.ge/system/car/photos/009/245/187/medium.jpg?1779132491" alt="KIA">
+            <h3>KIA</h3>
+        </div>
+
+        <div class="album-item" data-country="Germany">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRckhUgN-bOGh5NCB-IJG_S2rAo1B9pCFMU1BZU_CB9LPV6_CNfgrBfqw&s=10" alt="Audi">
+            <h3>Audi</h3>
+        </div>
+
+        <div class="album-item" data-country="Japan">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0dtlslRh1nbFug8-EvIYNNh6T24WbLSCMat3KrqesB_8AatN-jvNbWfzo&s=10" alt="Lexus">
+            <h3>Lexus</h3>
         </div>
 
     </div>
@@ -526,6 +672,39 @@ body.light-mode .album-item {
             element.style.display = text.includes(query) ? "" : "none";
         });
     }
+
+    const countryButtons = document.querySelectorAll(".country-btn");
+const albumItems = document.querySelectorAll(".album-item");
+
+countryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        const selectedCountry = button.dataset.country;
+
+        // تغییر رنگ کشور انتخاب شده
+        countryButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // فیلتر کردن ماشین ها
+        albumItems.forEach(item => {
+            const carCountry = item.dataset.country;
+
+            if (
+                selectedCountry === "all" ||
+                carCountry === selectedCountry
+            ) {
+                item.style.display = "";
+            } else {
+                item.style.display = "none";
+            }
+        });
+
+    });
+});
+
 </script>
 
 </body>
