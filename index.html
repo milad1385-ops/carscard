@@ -471,6 +471,29 @@ body.light-mode .country-btn.active {
     border-color: #111;
 }
 
+.car-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+}
+
+.car-title h3 {
+    font-family: "Orbitron", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.album-item .car-title img.car-logo {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+    max-width: 33px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
     </style>
 </head>
 
@@ -524,7 +547,10 @@ body.light-mode .country-btn.active {
 
         <div class="album-item" data-country="Germany">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuuKECzX97-7qofdpEqi7DWsMgxHlc7CkclDBU0u4hcjOzb6XGkrKZP34&s=10" alt="BMW">
-            <h3>BMW</h3>
+            <div class="car-title">
+        <h3>BMW</h3>
+        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/3840px-BMW.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Peugeot Logo">
+        </div>
         </div>
 
         <div class="album-item" data-country="Germany">
