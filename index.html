@@ -488,14 +488,29 @@ body.light-mode .country-btn.active {
 }
 
 .album-item .car-title img.car-logo {
+    all: unset;
     width: 33px;
     height: 33px;
-    min-width: 33px;
-    max-width: 33px;
     object-fit: contain;
+    display: block;
     flex-shrink: 0;
 }
 
+.album-item {
+    overflow: hidden;
+}
+
+.car-title {
+    height: 40px;
+    overflow: visible;
+}
+
+.album-item .car-title img.car-logo {
+    width: 35px !important;
+    height: 35px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+}
 
     </style>
 </head>
@@ -582,37 +597,58 @@ body.light-mode .country-btn.active {
 
         <div class="album-item" data-country="France">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqw3IO2_Rv1Z4jHdvKOtDKZYghLlakISDHRlpjXu0-gQ-Xi-0I7FaFbHM1&s=10" alt="Bugatti">
+            <div class="car-title">
             <h3>Bugatti</h3>
+        <img class="car-logo" src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Bugatti_Logo.png?utm_source=fa.wikipedia.org&utm_campaign=index&utm_content=original" alt="Bugatti Logo">
+        </div>
         </div>
 
         <div class="album-item" data-country="Italy">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiCwp9Var0Vax3fBL9HqF95Jg3se6FtO_A276KVfufyJiqYpj4ZALOI4an&s=10" alt="Lamborgini">
+            <div class="car-title">
             <h3>Lamborgini</h3>
+        <img class="car-logo" src="https://upload.wikimedia.org/wikipedia/en/d/df/Lamborghini_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Lamborgini Logo">
+        </div>
         </div>
 
         <div class="album-item" data-country="Italy">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQex1xwJBcvqaiiklLr_ZeGkxdFI40nLITwG11azoij6qdywq5lcDTershD&s=10" alt="Ferrari">
+            <div class="car-title">
             <h3>Ferrari</h3>
+        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/sco/thumb/d/d1/Ferrari-Logo.svg/500px-Ferrari-Logo.svg.png?utm_source=sco.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Ferrari Logo">
+        </div>
         </div>
 
         <div class="album-item" data-country="UK">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXTPD0oM3VBa4pRQ0huUH3kao6X57oLhaxJL83-y9TtQ&s=10" alt="Aston Martin">
+            <div class="car-title">
             <h3>Aston Martin</h3>
+        <img class="car-logo" src="https://logos-world.net/wp-content/uploads/2021/03/Aston-Martin-Logo-2021-present.png" alt="Aston Martin Logo" style="width: 50px !important; height: 50px !important;">
+        </div>
         </div>
 
         <div class="album-item" data-country="Japan">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeM0Q0ovWyJrvvgmDvFJuYUlwHsWwqc44T0jkoPyXzzxrunkzOZ0qcpNg&s=10" alt="Toyota">
+            <div class="car-title">
             <h3>Toyota</h3>
+        <img class="car-logo" src="https://pluspng.com/img-png/toyota-logo-png-400.png" alt="Toyota Logo">
+        </div>
         </div>
 
         <div class="album-item" data-country="Japan">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDI4BS36mjG0igPUHIuNsGLBFYCD0fcYq7n5xt-ldJemBxUZoJaOLpdEAB&s=10" alt="Mitsubishi">
+            <div class="car-title">
             <h3>Mitsubishi</h3>
+        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Mitsubishi_logo.svg/3840px-Mitsubishi_logo.svg.png?utm_source=fa.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Mitsubishi Logo">
+        </div>
         </div>
 
         <div class="album-item" data-country="Japan">
             <img src="https://strapi.aimlogic.com/media/2024/Subaru/Impreza/2024SubaruImpreza-exterior-01.jpg" alt="Subaru">
+            <div class="car-title">
             <h3>Subaru</h3>
+        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Subaru_logo_%28transparent%29.svg/1280px-Subaru_logo_%28transparent%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Subaru Logo" style="width: 60px !important; height: 60px !important; transform: translateY(10px) translateX(5px)">
+        </div>
         </div>
 
         <div class="album-item" data-country="Sweden">
