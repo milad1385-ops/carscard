@@ -512,20 +512,181 @@ body.light-mode .country-btn.active {
     flex-shrink: 0;
 }
 
+
+
+/* Logo Menu Wrapper */
+.brand-menu-wrap {
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Logo Button */
+.brand-logo-btn {
+    position: relative;
+    z-index: 2;
+
+    width: 50px;
+    height: 50px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Logo */
+.brand-logo-btn .logo {
+    width: 50px;
+    height: 50px;
+
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Menu */
+.brand-menu {
+    position: absolute;
+    top: 0;
+    left: 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    width: 0;
+    height: 50px;
+
+    padding: 0;
+    box-sizing: border-box;
+
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.08);
+
+    z-index: 1;
+
+    transition:
+        width 0.4s ease,
+        opacity 0.3s ease,
+        padding 0.4s ease;
+}
+
+/* Open */
+.navbar.menu-open .brand-menu {
+    width: 135px;
+    padding: 5px 5px 5px 45px;
+
+    opacity: 1;
+}
+
+/* Menu Icons */
+.menu-icon-btn {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+
+    cursor: pointer;
+}
+
+/* Hide Website Title */
+.navbar .bitcount-single {
+    transition: opacity 0.3s ease;
+}
+
+.navbar.menu-open .bitcount-single {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Light Mode */
+body.light-mode .brand-menu {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode .menu-icon-btn {
+    color: #111;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .brand-logo-btn,
+    .brand-logo-btn .logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .navbar.menu-open .brand-menu {
+        width: 125px;
+    }
+
+    .menu-icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+
+
     </style>
 </head>
 
 <body>
 
     <!-- Navbar -->
-    <header class="navbar">
-        <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd2TWUQSEb5NaDUXVXU86nr2pL7y9w4oXXIpfSX1P0wYUxHLqQhmdidVmn&s=10" alt="Logo">
-        <h1 class="bitcount-single">CARS CARD</h1>
+<header class="navbar">
 
-        <button class="my-btn" id="theme-toggle" aria-label="Toggle theme">
-            <span class="material-symbols-rounded">clear_day</span>
+    <div class="brand-menu-wrap">
+
+        <!-- Logo Button -->
+        <button class="brand-logo-btn" id="brand-menu-toggle">
+            <img class="logo"
+                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd2TWUQSEb5NaDUXVXU86nr2pL7y9w4oXXIpfSX1P0wYUxHLqQhmdidVmn&s=10"
+                 alt="Logo">
         </button>
-    </header>
+
+        <!-- Animated Menu -->
+        <div class="brand-menu" id="brand-menu">
+
+            <button class="menu-icon-btn" title="Language">
+                <span class="material-symbols-rounded">language</span>
+            </button>
+
+            <button class="menu-icon-btn" title="About Us">
+                <span class="material-symbols-rounded">info</span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Website Title -->
+    <h1 class="bitcount-single">CARS CARD</h1>
+
+    <!-- Theme Button -->
+    <button class="my-btn" id="theme-toggle" aria-label="Toggle theme">
+        <span class="material-symbols-rounded">clear_day</span>
+    </button>
+
+</header>
 
     <!-- Theme Script -->
     <script>
@@ -541,6 +702,14 @@ body.light-mode .country-btn.active {
                 themeIcon.textContent = "clear_day";
             }
         });
+
+        const navbar = document.querySelector(".navbar");
+    const logoToggle = document.getElementById("brand-menu-toggle");
+
+    logoToggle.addEventListener("click", () => {
+        navbar.classList.toggle("menu-open");
+    });
+
     </script>
 
     <!-- Main Content -->
@@ -566,7 +735,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Germany">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuuKECzX97-7qofdpEqi7DWsMgxHlc7CkclDBU0u4hcjOzb6XGkrKZP34&s=10" alt="BMW">
             <div class="car-title">
-        <h3>BMW</h3>
+        <h3 data-fa="بی ام وه" data-en="BMW">BMW</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/3840px-BMW.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="BMW Logo">
         </div>
         </div>
@@ -574,7 +743,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Germany">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWKm6sAEuQ0qPM9Z0U0C9kSHhIizww-nav_wTmoa5uHyVxDM5Q8YwMv_pz&s=10" alt="Porsche">
             <div class="car-title">
-            <h3>Porsche</h3>
+            <h3 data-fa="پورشه" data-en="Porsche">Porsche</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/de/thumb/2/2d/Porsche_Wappen.svg/500px-Porsche_Wappen.svg.png?utm_source=de.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Porsche Logo">
         </div>
         </div>
@@ -582,7 +751,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Germany">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAT2n2OAOGXZgG-WvZlVC33kMNg58snBxoA86efOsUCSrYtKG9Uivb2_1d&s=10" alt="Mercedes Benz">
             <div class="car-title">
-            <h3>Mercedes Benz</h3>
+            <h3 data-fa="مرسدس بنز" data-en="Mercedes Benz">Mercedes Benz</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/960px-Mercedes-Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230111203159" alt="Mercedes Benz Logo">
         </div>
         </div>
@@ -590,7 +759,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="UK">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4gz65cz_N9Cz-oB0MGE8N8AtjNx3-4zG9TDwlYdF6tlJCrsVLBl5Yk9I&s=10" alt="McLaren">
             <div class="car-title">
-            <h3>McLaren</h3>
+            <h3 data-fa="مکلارن" data-en="McLaren">McLaren</h3>
         <img class="car-logo" src="https://logo-teka.com/wp-content/uploads/2025/08/mclaren-sign-logo.png" alt="McLaren Logo">
         </div>
         </div>
@@ -598,7 +767,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="France">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqw3IO2_Rv1Z4jHdvKOtDKZYghLlakISDHRlpjXu0-gQ-Xi-0I7FaFbHM1&s=10" alt="Bugatti">
             <div class="car-title">
-            <h3>Bugatti</h3>
+            <h3 data-fa="بوگاتی" data-en="Bugatti">Bugatti</h3>
         <img class="car-logo" src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Bugatti_Logo.png?utm_source=fa.wikipedia.org&utm_campaign=index&utm_content=original" alt="Bugatti Logo" style="width: 50px !important; height: 50px !important;">
         </div>
         </div>
@@ -606,7 +775,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Italy">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiCwp9Var0Vax3fBL9HqF95Jg3se6FtO_A276KVfufyJiqYpj4ZALOI4an&s=10" alt="Lamborgini">
             <div class="car-title">
-            <h3>Lamborgini</h3>
+            <h3 data-fa="لامبورگینی" data-en="Lamborgini">Lamborgini</h3>
         <img class="car-logo" src="https://upload.wikimedia.org/wikipedia/en/d/df/Lamborghini_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Lamborgini Logo">
         </div>
         </div>
@@ -614,7 +783,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Italy">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQex1xwJBcvqaiiklLr_ZeGkxdFI40nLITwG11azoij6qdywq5lcDTershD&s=10" alt="Ferrari">
             <div class="car-title">
-            <h3>Ferrari</h3>
+            <h3 data-fa="فراری" data-en="Ferrari">Ferrari</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/sco/thumb/d/d1/Ferrari-Logo.svg/500px-Ferrari-Logo.svg.png?utm_source=sco.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Ferrari Logo">
         </div>
         </div>
@@ -622,7 +791,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="UK">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXTPD0oM3VBa4pRQ0huUH3kao6X57oLhaxJL83-y9TtQ&s=10" alt="Aston Martin">
             <div class="car-title">
-            <h3>Aston Martin</h3>
+            <h3 data-fa="استون مارتین" data-en="Aston Martin">Aston Martin</h3>
         <img class="car-logo" src="https://logos-world.net/wp-content/uploads/2021/03/Aston-Martin-Logo-2021-present.png" alt="Aston Martin Logo" style="width: 55px !important; height: 55px !important;">
         </div>
         </div>
@@ -630,7 +799,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Japan">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeM0Q0ovWyJrvvgmDvFJuYUlwHsWwqc44T0jkoPyXzzxrunkzOZ0qcpNg&s=10" alt="Toyota">
             <div class="car-title">
-            <h3>Toyota</h3>
+            <h3 data-fa="تویوتا" data-en="Toyota">Toyota</h3>
         <img class="car-logo" src="https://pluspng.com/img-png/toyota-logo-png-400.png" alt="Toyota Logo">
         </div>
         </div>
@@ -638,7 +807,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Japan">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDI4BS36mjG0igPUHIuNsGLBFYCD0fcYq7n5xt-ldJemBxUZoJaOLpdEAB&s=10" alt="Mitsubishi">
             <div class="car-title">
-            <h3>Mitsubishi</h3>
+            <h3 data-fa="میتسوبیشی" data-en="Mitsubishi">Mitsubishi</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Mitsubishi_logo.svg/3840px-Mitsubishi_logo.svg.png?utm_source=fa.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Mitsubishi Logo">
         </div>
         </div>
@@ -646,7 +815,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Japan">
             <img src="https://strapi.aimlogic.com/media/2024/Subaru/Impreza/2024SubaruImpreza-exterior-01.jpg" alt="Subaru">
             <div class="car-title">
-            <h3>Subaru</h3>
+            <h3 data-fa="سوبارو" data-en="Subaru">Subaru</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Subaru_logo_%28transparent%29.svg/1280px-Subaru_logo_%28transparent%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Subaru Logo" style="width: 60px !important; height: 60px !important; transform: translateY(10px) translateX(5px)">
         </div>
         </div>
@@ -654,7 +823,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Sweden">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYdhwT654FB8_yvI21MJICL8N5Oifje5No4h5amXIY_lZbPnFzSg_j9HBt&s=10" alt="Volvo">
             <div class="car-title">
-            <h3>Volvo</h3>
+            <h3 data-fa="ولوو" data-en="Volvo">Volvo</h3>
         <img class="car-logo" src="https://raw.githubusercontent.com/milad1385-ops/Photos_me/9d78cfbd8db4bba13cfff9cfdc3e0a8832d48708/InShot_20261204_151210802.png" alt="Volvo Logo" style="width: 120px !important; height: 120px !important; transform: translateY(0px) translateX(-7px)">
         </div>
         </div>
@@ -662,7 +831,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="USA">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEW0Q5ka-8zXJtBXJZk7sayND3D6PzNTqb8PrbWUB17r0EpjJM4z5IThpY&s=10" alt="Tesla">
             <div class="car-title">
-            <h3>Tesla</h3>
+            <h3 data-fa="تسلا" data-en="Tesla">Tesla</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Tesla_T_symbol.svg/960px-Tesla_T_symbol.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Tesla Logo">
         </div>
         </div>
@@ -670,7 +839,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Germany">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIt86YHpgCarZpSrmiYO3uTR_rugzi0H7vR-qK9bkifJxnmogGDdUT1qs8&s=10" alt="Volkswagen">
             <div class="car-title">
-            <h3>Volkswagen</h3>
+            <h3 data-fa="فولکس واگن" data-en="Volkswagen">Volkswagen</h3>
         <img class="car-logo" src="https://listcarbrands.com/wp-content/uploads/2015/10/Volkswagen-Logo-1995.png" alt="Volkswagen Logo" style="width: 55px !important; height: 55px !important;">
         </div>
         </div>
@@ -678,7 +847,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="USA">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfumO8dBgSKENGBa9UWu55qVS-Q2Qoa6_y32vTrqVDmzBAl2Z18eQUHxUS&s=10" alt="Dodge">
             <div class="car-title">
-            <h3>Dodge</h3>
+            <h3 data-fa="داج" data-en="Dodge">Dodge</h3>
         <img class="car-logo" src="https://1000logos.net/wp-content/uploads/2018/04/Dodge-Logo-2010.png" alt="Dodge Logo" style="width: 85px !important; height: 85px !important;">
         </div>
         </div>
@@ -686,7 +855,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="USA">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIciQkdcOQRskJBf94-fQ_TfWOm965j0hGb7au5mx9eA&s=10" alt="Chevrolet">
             <div class="car-title">
-            <h3>Chevrolet</h3>
+            <h3 data-fa="شورولت" data-en="Chevrolet">Chevrolet</h3>
         <img class="car-logo" src="https://freepngimg.com/thumb/chevrolet/23972-9-chevrolet-logo-file.png" alt="Chevrolet Logo" style="width: 55px !important; height: 55px !important;">
         </div>
         </div>
@@ -694,7 +863,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="France">
             <img src="https://imgcdn.zigwheels.my/large/gallery/exterior/35/2089/peugeot-408-2024-42443.jpg" alt="Peugeot">
             <div class="car-title">
-            <h3>Peugeot</h3>
+            <h3 data-fa="پژو" data-en="Peugeot">Peugeot</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/Peugeot_2021_Logo.svg/1280px-Peugeot_2021_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Peugeot Logo">
         </div>
         </div>
@@ -702,7 +871,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="South Korea">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Vu0NBDfwwrRYwC0eCgGx5yBPE3DCBRqNh1VZWD_QuQ&s=10" alt="Hyundai">
             <div class="car-title">
-            <h3>Hyundai</h3>
+            <h3 data-fa="هیوندای" data-en="Hyundai">Hyundai</h3>
         <img class="car-logo" src="https://logos-world.net/wp-content/uploads/2021/03/Hyundai-Logo.png" alt="Hyundai Logo" style="width: 55px !important; height: 55px !important;">
         </div>
         </div>
@@ -710,7 +879,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="China">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTlpegn3xiKIv-ztdWbybuX5VcukRuQKN14jkBlSu1B95JjWk0iNDSX6q7&s=10" alt="BYD">
             <div class="car-title">
-            <h3>BYD</h3>
+            <h3 data-fa="بی وای دی" data-en="BYD">BYD</h3>
         <img class="car-logo" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/BYD_Auto_2022_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="BYD Logo" style="width: 65px !important; height: 65px !important;">
         </div>
         </div>
@@ -718,7 +887,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="South Korea">
             <img src="https://autopapa.ge/system/car/photos/009/245/187/medium.jpg?1779132491" alt="KIA">
             <div class="car-title">
-            <h3>KIA</h3>
+            <h3 data-fa="کیا" data-en="KIA">KIA</h3>
         <img class="car-logo" src="https://cdn.shopify.com/s/files/1/0654/5283/4889/files/2_e2db6726-3333-4931-ac93-6cc71c593169.png?v=1769664760" alt="KIA Logo" style="width: 65px !important; height: 65px !important;">
         </div>
         </div>
@@ -726,7 +895,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Germany">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7rRgSlC6aOBAxAvPdm13Ti0cotAFwHyr2CnqMN0CTBcUj-jtUjscTN6e3&s=10" alt="Audi">
             <div class="car-title">
-            <h3>Audi</h3>
+            <h3 data-fa="آئودی" data-en="Audi">Audi</h3>
         <img class="car-logo" src="https://makerworld.bblmw.com/makerworld/model/US8ec7b571d2726d/design/2025-03-23_23aae48e33ffe.png?x-oss-process=image/resize,w_1000/format,webp" alt="Audi Logo" style="width: 75px !important; height: 75px !important; transform: translateY(0px) translateX(9px)">
         </div>
         </div>
@@ -734,7 +903,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Japan">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0dtlslRh1nbFug8-EvIYNNh6T24WbLSCMat3KrqesB_8AatN-jvNbWfzo&s=10" alt="Lexus">
             <div class="car-title">
-            <h3>Lexus</h3>
+            <h3 data-fa="لکسوز" data-en="Lexus">Lexus</h3>
         <img class="car-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/b4/LexusLogoDileo.png?utm_source=fa.wikipedia.org&utm_campaign=index&utm_content=original" alt="Lexus Logo" style="width: 40px !important; height: 40px !important;">
         </div>
         </div>
@@ -742,7 +911,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Japan">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlxuHp9H6h6yDGy9P_eMYuqyYwnr1-r_dZJxlp8X_mA41ayuR-oUDpglY&s=10" alt="Nissan">
             <div class="car-title">
-            <h3>Nissan</h3>
+            <h3 data-fa="نیسان" data-en="Nissan">Nissan</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Nissan_logo_2001.svg/960px-Nissan_logo_2001.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20260211152318" alt="Nissan Logo" style="width: 40px !important; height: 40px !important;">
         </div>
         </div>
@@ -750,7 +919,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="UK">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFfPyoWtFuSXNdCrpXWHksTx1EuUL94HHYVDO5563T5acWpz1eupcTqMl6&s=10" alt="Land Rover">
             <div class="car-title">
-            <h3>Land Rover</h3>
+            <h3 data-fa="لندروور" data-en="Land Rover">Land Rover</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/LandRover.svg/3840px-LandRover.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Land Rover Logo" style="width: 50px !important; height: 50px !important;">
         </div>
         </div>
@@ -758,7 +927,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Sweden">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQskUgHXDFb68D5Jpmi4piAlirl-72F1A3EDIaVPMAWlW3_CcC6-gXsHoE&s=10" alt="Koenigsegg">
             <div class="car-title">
-            <h3>Koenigsegg</h3>
+            <h3 data-fa="کونینگ زگ" data-en="Koenigsegg">Koenigsegg</h3>
         <img class="car-logo" src="https://lh5.googleusercontent.com/proxy/Y1t9OO3_-Q3DSkzQwE-zs3ZykcuazNU7BdJ4PHij_UDnchkM0ccsVd1elRhQZmpDe44Uz3ao_6dFnIQTLX9tBB5RHZg" alt="Koenigsegg Logo">
         </div>
         </div>
@@ -766,7 +935,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Italy">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlocTIFcjhSpXA2Z2qccxlYlkQ5nOHovLpevkh3LbRiJ0ZzgV37em4aWA&s=10" alt="Pagani">
             <div class="car-title">
-            <h3>Pagani</h3>
+            <h3 data-fa="پاگانی" data-en="Pagani">Pagani</h3>
         <img class="car-logo" src="https://inspirauto.fr/Logo/logo-Pagani.png" alt="Pagani Logo" style="width: 100px !important; height: 100px !important;">
         </div>
         </div>
@@ -774,7 +943,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Japan">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQLw33Gzl6QN0F-7-EVeMmHwfUKpbcPKYNGNDfGUjXuqLHh6cXGxMFsJY&s=10" alt="Honda">
             <div class="car-title">
-            <h3>Honda</h3>
+            <h3 data-fa="هندا" data-en="Honda">Honda</h3>
         <img class="car-logo" src="https://freepngimg.com/thumb/car_logo/10-honda-car-logo-png-brand-image.png" alt="Honda Logo">
         </div>
         </div>
@@ -782,7 +951,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="USA">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhpnGqtkrINonxKrKniTndpQcWoGEG4ZWl7brQ2ozqjhLV--QHodtaoLE&s=10" alt="Jeep">
             <div class="car-title">
-            <h3>Jeep</h3>
+            <h3 data-fa="جیپ" data-en="Jeep">Jeep</h3>
         <img class="car-logo" src="https://fcabrandprotection.com/assets/images/trademarks/Jeep.png" alt="Jeep Logo" style="width: 60px !important; height: 60px !important;">
         </div>
         </div>
@@ -790,7 +959,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Japan">
             <img src="https://www.mazdausa.com/adobe/dynamicmedia/deliver/dm-aid--544557f0-f4a7-48ff-9464-351b50e13b8e/hero.jpg?preferwebp=true&quality=82" alt="Mazda">
             <div class="car-title">
-            <h3>Mazda</h3>
+            <h3 data-fa="مزدا" data-en="Mazda">Mazda</h3>
         <img class="car-logo" src="https://logos-world.net/wp-content/uploads/2020/05/Mazda-Logo.png" alt="Mazda Logo" style="width: 60px !important; height: 60px !important; transform: translateY(0px) translateX(10px)">
         </div>
         </div>
@@ -798,7 +967,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Italy">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ74I70dR3DlUG3DicOS65jupiSc5gWoLbEoEjSNJTV-wKKWDF2qqrFEfU&s=10" alt="Alfa Romeo">
             <div class="car-title">
-            <h3>Alfa Romeo</h3>
+            <h3 data-fa="آلفارومئو" data-en="Alfa Romeo">Alfa Romeo</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/de/thumb/c/c7/Alfa_Romeo_2015.svg/3840px-Alfa_Romeo_2015.svg.png?utm_source=de.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Alfa Romeo Logo">
         </div>
         </div>
@@ -806,7 +975,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="UK">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR26qOBJQ1vB7sdTasiAGMc53ajwuBEJOXWtI9LShaaByZjBs90Axoy2JI&s=10" alt="Bentley">
             <div class="car-title">
-            <h3>Bentley</h3>
+            <h3 data-fa="بنتلی" data-en="Bentley">Bentley</h3>
         <img class="car-logo" src="https://upload.wikimedia.org/wikipedia/commons/6/69/Bentley.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="Bentley Logo" style="width: 70px !important; height: 70px !important;">
         </div>
         </div>
@@ -814,7 +983,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="UK">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2JZj_lyD1QS4a5TFPFbz9zL6pmozXzrpoVZ3BmRYQMw&s=10" alt="Rolls Royce">
             <div class="car-title">
-            <h3>Rolls Royce</h3>
+            <h3 data-fa="رولزرویس" data-en="Rolls Royce">Rolls Royce</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Rolls-Royce_Motors_emblem.svg/330px-Rolls-Royce_Motors_emblem.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Rolls Royce Logo">
         </div>
         </div>
@@ -822,7 +991,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="USA">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU8y5qPSvK0HZznh9krvoal4O4hdnU-LeMK_j7KxJAVLQZYVc-M5UHJwZP&s=10" alt="Cadillac">
             <div class="car-title">
-            <h3>Cadillac</h3>
+            <h3 data-fa="کادیلاک" data-en="Cadillac">Cadillac</h3>
         <img class="car-logo" src="https://logos-world.net/wp-content/uploads/2021/03/Cadillac-Logo.png" alt="Cadillac Logo" style="width: 60px !important; height: 60px !important;">
         </div>
         </div>
@@ -830,7 +999,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Italy">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLOTvFA1gfUMz8eUJlXG5GW4ocmeFMRQ--wHcjOKXZSDuAISZHtpuvrbvK&s=10" alt="Fiat">
             <div class="car-title">
-            <h3>Fiat</h3>
+            <h3 data-fa="فیات" data-en="Fiat">Fiat</h3>
         <img class="car-logo" src="https://static.wikia.nocookie.net/worldofcarsdrivein/images/3/30/Logo_fiat.gif/revision/latest?cb=20140412214458" alt="Fiat Logo">
         </div>
         </div>
@@ -838,7 +1007,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Italy">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmHwKowX6WQLpjHw2K8FaeqdqDaERRVxYntUxfeJcGQA&s=10" alt="Jaguar">
             <div class="car-title">
-            <h3>Jaguar</h3>
+            <h3 data-fa="جگوار" data-en="Jaguar">Jaguar</h3>
         <img class="car-logo" src="https://dl.becharkh.com/user_files/itemImg/images/car/1691985080.jaguar.webp" alt="Jaguar Logo" style="width: 60px !important; height: 60px !important;">
         </div>
         </div>
@@ -846,7 +1015,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="USA">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReNz8ogNwM_FdlLrr-wWS4XjG-SDUwaNrtQur3PJR1MR8e4kP3hbec5Ko&s=10" alt="Ford">
             <div class="car-title">
-            <h3>Ford</h3>
+            <h3 data-fa="فورد" data-en="Ford">Ford</h3>
         <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Ford_Motor_Company_Logo.svg/3840px-Ford_Motor_Company_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Ford Logo" style="width: 60px !important; height: 60px !important;">
         </div>
         </div>
@@ -854,7 +1023,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="Italy">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw3MPeZXiDaq2Dtdg1dsNrtk3Qj57846wz5sIxg5RKXQ&s=10" alt="Maserati">
             <div class="car-title">
-            <h3>Maserati</h3>
+            <h3 data-fa="مازراتی" data-en="Maserati">Maserati</h3>
         <img class="car-logo" src="https://pngimg.com/uploads/maserati/maserati_PNG2.png" alt="Maserati Logo">
         </div>
         </div>
@@ -862,7 +1031,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="UK">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdjk1vRQK_xPR55O_W1hnWRZ0z3bcVqRGoM9J9ZBhSWAd6VEllvVLpezi9&s=10" alt="Lotus">
             <div class="car-title">
-            <h3>Lotus</h3>
+            <h3 data-fa="لوتوس" data-en="Lotus">Lotus</h3>
         <img class="car-logo" src="https://logos-world.net/wp-content/uploads/2021/09/Lotus-Logo-2010-2019.png" alt="Lotus Logo" style="width: 60px !important; height: 60px !important; transform: translateY(0px) translateX(13px)">
         </div>
         </div>
@@ -870,7 +1039,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="UK">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvnV19se_YzPx1CwBCsujMQ5Ns28V9Z4gt9uJvXzGpTYfeDI_MrJ1RdC61&s=10" alt="Mini">
             <div class="car-title">
-            <h3>Mini</h3>
+            <h3 data-fa="مینی" data-en="Mini">Mini</h3>
         <img class="car-logo" src="https://logos-world.net/wp-content/uploads/2021/04/Mini-Logo-2001-2018.png" alt="Mini Logo" style="width: 60px !important; height: 60px !important;">
         </div>
         </div>
@@ -878,7 +1047,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="France">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRffH6LXVG7Sozk-ATkck-pPDtriGFj1dcYXH5vZGF0SxpSaXSBKt8VmZX_&s=10" alt="Renault">
             <div class="car-title">
-            <h3>Renault</h3>
+            <h3 data-fa="رنو" data-en="Renault">Renault</h3>
         <img class="car-logo" src="https://freepngimg.com/thumb/renault/125959-renault-logo.png" alt="Renault Logo" style="width: 60px !important; height: 60px !important; transform: translateY(0px) translateX(13px)">
         </div>
         </div>
@@ -886,7 +1055,7 @@ body.light-mode .country-btn.active {
         <div class="album-item" data-country="France">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP0crWXMd0-r6djAfw16sv_nj8gJenbTsqW9IJiBRWNukxMIsWovL8HmTm&s=10" alt="Citroen">
             <div class="car-title">
-            <h3>Citroen</h3>
+            <h3 data-fa="سیتروئن" data-en="Citroen">Citroen</h3>
         <img class="car-logo" src="https://pngimg.com/uploads/car_logo/car_logo_PNG1636.png" alt="Citroen Logo">
         </div>
         </div>
@@ -960,6 +1129,21 @@ countryButtons.forEach(button => {
         });
 
     });
+});
+
+
+const languageBtn = document.querySelector(".menu-icon-btn[title='Language']");
+
+let currentLanguage = "en";
+
+languageBtn.addEventListener("click", () => {
+
+    currentLanguage = currentLanguage === "en" ? "fa" : "en";
+
+    document.querySelectorAll(".car-title h3").forEach(title => {
+        title.textContent = title.dataset[currentLanguage];
+    });
+
 });
 
 </script>
