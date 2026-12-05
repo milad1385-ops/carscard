@@ -14,15 +14,14 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
 
     <style>
-        /* Hide Scrollbar */
-::-webkit-scrollbar {
-    display: none;
-}
+        
+/* =========================
+   CarsCard - Complete CSS
+   ========================= */
 
-html {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
+/* Hide Scrollbar */
+::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; -ms-overflow-style: none; }
 
 /* Body */
 body {
@@ -31,7 +30,7 @@ body {
     margin: 0;
     min-height: 100vh;
     font-family: "Exo 2", sans-serif;
-    transition: background-color 0.4s ease, color 0.4s ease;
+    transition: background-color .4s ease, color .4s ease;
 }
 
 /* Navbar */
@@ -39,29 +38,21 @@ body {
     width: calc(100% - 40px);
     height: 80px;
     margin: 20px auto;
-
     position: sticky;
     top: 20px;
     z-index: 1000;
-
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255,255,255,.05);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255,255,255,.08);
     border-radius: 25px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 0 25px;
     box-sizing: border-box;
-
-    transition: background-color 0.4s ease, border 0.4s ease;
+    transition: background-color .4s ease, border .4s ease;
 }
-
-/* Navbar Title */
 .navbar .bitcount-single {
     font-family: "Syncopate", sans-serif;
     font-weight: 700;
@@ -69,40 +60,28 @@ body {
     color: white;
     margin: 0;
     font-optical-sizing: auto;
+    transition: opacity .3s ease;
 }
+body.light-mode .navbar .bitcount-single { color: #111; }
+.navbar.menu-open .bitcount-single { opacity: 0; pointer-events: none; }
 
-body.light-mode .navbar .bitcount-single {
-    color: #111;
-}
-
-/* Theme Button */
+/* Theme button */
 .my-btn {
     width: 50px;
     height: 50px;
     flex-shrink: 0;
-
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255,255,255,.1);
     border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255,255,255,.06);
     color: white;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all .3s ease;
 }
-
-.my-btn:hover {
-    background: rgba(255, 255, 255, 0.15);
-    transform: scale(1.08);
-}
-
-.my-btn:active {
-    transform: scale(0.95);
-}
+.my-btn:hover { background: rgba(255,255,255,.15); transform: scale(1.08); }
+.my-btn:active { transform: scale(.95); }
 
 /* Material Icons */
 .material-symbols-rounded {
@@ -119,307 +98,134 @@ body.light-mode .navbar .bitcount-single {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Smooth Theme Transition */
-body, .navbar, .my-btn {
-    transition: background-color 0.4s ease, color 0.4s ease, border 0.4s ease;
-}
+/* Light mode */
+body.light-mode { background-color: #f5f5f5; color: #111; }
+body.light-mode .navbar { background: rgba(0,0,0,.05); border-color: rgba(0,0,0,.1); }
+body.light-mode .my-btn { background: rgba(0,0,0,.06); color: #111; border-color: rgba(0,0,0,.1); }
+body.light-mode .my-btn:hover { background: rgba(0,0,0,.12); }
 
-/* Light Mode */
-body.light-mode {
-    background-color: #f5f5f5;
-    color: #111;
-}
-
-body.light-mode .navbar {
-    background: rgba(0, 0, 0, 0.05);
-    border-color: rgba(0, 0, 0, 0.1);
-}
-
-body.light-mode .my-btn {
-    background: rgba(0, 0, 0, 0.06);
-    color: #111;
-    border-color: rgba(0, 0, 0, 0.1);
-}
-
-body.light-mode .my-btn:hover {
-    background: rgba(0, 0, 0, 0.12);
-}
-
-/* Main Content */
+/* Main */
 main {
     padding: 0 30px;
     padding-bottom: 110px;
     box-sizing: border-box;
 }
 
-/* ========================= */
-/* Search Bar */
-/* ========================= */
-
+/* Search bar */
 @property --light-angle {
     syntax: "<angle>";
     initial-value: 0deg;
     inherits: false;
 }
-
 .search-bar {
     position: fixed;
     bottom: 25px;
     left: 50%;
     transform: translateX(-50%);
-
     width: min(500px, calc(100% - 32px));
     height: 60px;
-
     display: flex;
     align-items: center;
-
     padding: 0 10px 0 22px;
     box-sizing: border-box;
-
     border-radius: 50px;
-
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255,255,255,.06);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-
     border: 1px solid transparent;
-
     overflow: hidden;
     isolation: isolate;
     z-index: 2000;
 }
-
-/* Animated Border Lights */
 .search-bar::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     padding: 2px;
-
     background: conic-gradient(
-    from var(--light-angle),
-    transparent 0%,
-    transparent 33%,
-    rgba(255,255,255,0.2) 36%,
-    white 40%,
-    rgba(255,255,255,0.2) 44%,
-    transparent 47%,
-    transparent 73%,
-    rgba(255,255,255,0.2) 76%,
-    white 80%,
-    rgba(255,255,255,0.2) 84%,
-    transparent 87%,
-    transparent 100%
-);
-
-    -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-
-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-
--webkit-mask-composite: xor;
-mask-composite: exclude;
-
+        from var(--light-angle),
+        transparent 0%, transparent 33%,
+        rgba(255,255,255,.2) 36%, white 40%,
+        rgba(255,255,255,.2) 44%, transparent 47%,
+        transparent 73%, rgba(255,255,255,.2) 76%,
+        white 80%, rgba(255,255,255,.2) 84%,
+        transparent 87%, transparent 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
     animation: border-spin 4s linear infinite;
-
     pointer-events: none;
     z-index: 1;
 }
+@keyframes border-spin { to { --light-angle: 360deg; } }
 
-/* Continuous Rotation */
-@keyframes border-spin {
-    to {
-        --light-angle: 360deg;
-    }
-}
-
-/* Input */
 .search-bar input {
     flex: 1;
     min-width: 0;
-
     border: none;
     outline: none;
     background: transparent;
-
     color: white;
     font-family: "Exo 2", sans-serif;
     font-size: 16px;
-
     position: relative;
     z-index: 2;
 }
-
-.search-bar input::placeholder {
-    color: rgba(255, 255, 255, 0.5);
-}
-
-/* Search Button */
+.search-bar input::placeholder { color: rgba(255,255,255,.5); }
 .search-bar button {
     width: 44px;
     height: 44px;
     flex-shrink: 0;
-
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255,255,255,.12);
     border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255,255,255,.08);
     color: white;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     cursor: pointer;
-    transition: 0.3s;
-
+    transition: .3s;
     position: relative;
     z-index: 2;
 }
-
-.search-bar button:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: scale(1.05);
-}
-
-.search-bar button:active {
-    transform: scale(0.95);
-}
-
-/* Search Light Mode */
-body.light-mode .search-bar {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(0, 0, 0, 0.1);
-}
-
-body.light-mode .search-bar input {
-    color: #111;
-}
-
-body.light-mode .search-bar input::placeholder {
-    color: rgba(0, 0, 0, 0.5);
-}
-
-body.light-mode .search-bar button {
-    color: #111;
-    background: rgba(0, 0, 0, 0.06);
-    border-color: rgba(0, 0, 0, 0.1);
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-
-    .navbar {
-        width: calc(100% - 24px);
-        height: 65px;
-        margin: 12px auto;
-
-        padding: 0 15px;
-        border-radius: 20px;
-    }
-
-    .navbar .bitcount-single {
-        font-size: 24px;
-    }
-
-    .my-btn {
-        width: 44px;
-        height: 44px;
-    }
-
-    .material-symbols-rounded {
-        font-size: 28px;
-    }
-
-    main {
-        padding: 0 16px;
-        padding-bottom: 100px;
-    }
-
-    .search-bar {
-        bottom: 18px;
-        height: 55px;
-        padding-left: 18px;
-    }
-
-    .search-bar button {
-        width: 40px;
-        height: 40px;
-    }
-}
+.search-bar button:hover { background: rgba(255,255,255,.2); transform: scale(1.05); }
+.search-bar button:active { transform: scale(.95); }
+body.light-mode .search-bar { background: rgba(255,255,255,.15); border-color: rgba(0,0,0,.1); }
+body.light-mode .search-bar input { color: #111; }
+body.light-mode .search-bar input::placeholder { color: rgba(0,0,0,.5); }
+body.light-mode .search-bar button { color: #111; background: rgba(0,0,0,.06); border-color: rgba(0,0,0,.1); }
 
 /* Gallery */
-
-.gallery {
-    margin-top: 40px;
-}
-
-.gallery-title {
-    font-size: 28px;
-    margin-bottom: 25px;
-}
-
+.gallery { margin-top: 40px; }
+.gallery-title { font-size: 28px; margin-bottom: 25px; }
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
-
 .album-item {
+    min-width: 0;
     overflow: hidden;
     border-radius: 20px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.08);
-    transition: transform 0.3s ease;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+    transition: transform .3s ease;
 }
-
-.album-item:hover {
-    transform: translateY(-5px);
-}
-
-.album-item img {
+.album-item:hover { transform: translateY(-5px); }
+.album-item > img {
     width: 100%;
     height: 240px;
     object-fit: cover;
     display: block;
 }
+.album-item h3 { padding: 0 15px; margin-top: 10px; margin-bottom: 10px; }
+body.light-mode .album-item { background: rgba(0,0,0,.04); border-color: rgba(0,0,0,.1); }
 
-.album-item h3 {
-    padding: 0 15px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-}
-
-body.light-mode .album-item {
-    background: rgba(0,0,0,0.04);
-    border-color: rgba(0,0,0,0.1);
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .album-item img {
-        height: 160px;
-    }
-}
-
-.logo {
-    width: 50px;
-    height: 50px;
-    object-fit: cover;
-    border-radius: 50%;
-}
-
+/* Country filters */
+.logo { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; }
 .country-bar {
     display: flex;
     gap: 12px;
@@ -429,248 +235,136 @@ body.light-mode .album-item {
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 }
-
-.country-bar::-webkit-scrollbar {
-    display: none;
-}
-
+.country-bar::-webkit-scrollbar { display: none; }
 .country-btn {
     flex-shrink: 0;
     padding: 10px 22px;
     border-radius: 30px;
-
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
-
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
     color: white;
     font-family: "Exo 2", sans-serif;
     font-size: 15px;
-
     cursor: pointer;
-    transition: 0.3s;
+    transition: .3s;
 }
+.country-btn:hover { background: rgba(255,255,255,.15); }
+.country-btn.active { background: white; color: black; border-color: white; }
+body.light-mode .country-btn { background: rgba(0,0,0,.05); color: #111; border-color: rgba(0,0,0,.1); }
+body.light-mode .country-btn.active { background: #111; color: white; border-color: #111; }
 
-.country-btn:hover {
-    background: rgba(255,255,255,0.15);
-}
-
-.country-btn.active {
-    background: white;
-    color: black;
-    border-color: white;
-}
-
-/* Light Mode */
-body.light-mode .country-btn {
-    background: rgba(0,0,0,0.05);
-    color: #111;
-    border-color: rgba(0,0,0,0.1);
-}
-
-body.light-mode .country-btn.active {
-    background: #111;
-    color: white;
-    border-color: #111;
-}
-
-.car-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 5px 0 0;
+/* Car card title and brand logo
+   Name stays anchored on the left; logo stays anchored on the right,
+   regardless of whether the name is English or Persian. */
+.album-item .car-title {
+    display: block;
+    direction: ltr;
+    width: 100%;
+    height: 40px;
+    position: relative;
+    box-sizing: border-box;
+    overflow: visible;
     transform: translateY(2px);
 }
-
-.car-title h3 {
+.album-item .car-title h3 {
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%) !important;
+    margin: 0;
+    padding: 0;
     font-family: "Orbitron", sans-serif;
     font-size: 16px;
     font-weight: 700;
-}
-
-.album-item .car-title img.car-logo {
-    all: unset;
-    width: 33px;
-    height: 33px;
-    object-fit: contain;
-    display: block;
+    white-space: nowrap;
+    text-align: left;
     flex-shrink: 0;
 }
-
-.album-item {
-    overflow: hidden;
-}
-
-.car-title {
-    height: 40px;
-    overflow: visible;
-}
-
 .album-item .car-title img.car-logo {
+    all: unset;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%) !important;
     width: 35px !important;
     height: 35px !important;
     object-fit: contain;
+    display: block;
     flex-shrink: 0;
+    margin: 0 !important;
 }
 
-
-
-/* Logo Menu Wrapper */
-.brand-menu-wrap {
-    display: flex;
-    align-items: center;
-    position: relative;
-    flex-shrink: 0;
-}
-
-/* Logo Button */
+/* Brand logo expanding menu */
+.brand-menu-wrap { display: flex; align-items: center; position: relative; flex-shrink: 0; }
 .brand-logo-btn {
     position: relative;
     z-index: 2;
-
     width: 50px;
     height: 50px;
-
     padding: 0;
     border: none;
     background: transparent;
-
     cursor: pointer;
     flex-shrink: 0;
 }
-
-/* Logo */
-.brand-logo-btn .logo {
-    width: 50px;
-    height: 50px;
-
-    object-fit: cover;
-    border-radius: 50%;
-}
-
-/* Menu */
+.brand-logo-btn .logo { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; }
 .brand-menu {
     position: absolute;
     top: 0;
     left: 15px;
-
     display: flex;
     align-items: center;
     gap: 5px;
-
     width: 0;
     height: 50px;
-
     padding: 0;
     box-sizing: border-box;
-
     opacity: 0;
     overflow: hidden;
     white-space: nowrap;
-
     border-radius: 50px;
-    background: rgba(255, 255, 255, 0.08);
-
+    background: rgba(255,255,255,.08);
     z-index: 1;
-
-    transition:
-        width 0.4s ease,
-        opacity 0.3s ease,
-        padding 0.4s ease;
+    transition: width .4s ease, opacity .3s ease, padding .4s ease;
 }
-
-/* Open */
-.navbar.menu-open .brand-menu {
-    width: 135px;
-    padding: 5px 5px 5px 45px;
-
-    opacity: 1;
-}
-
-/* Menu Icons */
+.navbar.menu-open .brand-menu { width: 135px; padding: 5px 5px 5px 45px; opacity: 1; }
 .menu-icon-btn {
     width: 40px;
     height: 40px;
-
     flex-shrink: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border: none;
     border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255,255,255,.06);
     color: white;
-
     cursor: pointer;
 }
-
-/* Hide Website Title */
-.navbar .bitcount-single {
-    transition: opacity 0.3s ease;
-}
-
-.navbar.menu-open .bitcount-single {
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* Light Mode */
-body.light-mode .brand-menu {
-    background: rgba(0, 0, 0, 0.06);
-}
-
-body.light-mode .menu-icon-btn {
-    color: #111;
-    background: rgba(0, 0, 0, 0.05);
-}
+body.light-mode .brand-menu { background: rgba(0,0,0,.06); }
+body.light-mode .menu-icon-btn { color: #111; background: rgba(0,0,0,.05); }
 
 /* Mobile */
 @media (max-width: 600px) {
-    .brand-logo-btn,
-    .brand-logo-btn .logo {
-        width: 44px;
-        height: 44px;
+    .navbar {
+        width: calc(100% - 24px);
+        height: 65px;
+        margin: 12px auto;
+        padding: 0 15px;
+        border-radius: 20px;
     }
-
-    .navbar.menu-open .brand-menu {
-        height: 40px;
-        width: 125px;
-        left: 10px;
-    }
-
-    .brand-menu {
-        top: 50%;
-        transform: translateY(-50%);
-    }
-
-    .menu-icon-btn {
-        width: 36px;
-        height: 36px;
-    }
-}
-
-.car-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    direction: ltr;
-    width: 100%;
-    position: relative;
-}
-
-.car-title h3 {
-    white-space: nowrap;
-    flex-shrink: 0;
-    text-align: left;
-    margin-right: auto;
-}
-
-.car-title .car-logo {
-    flex-shrink: 0;
-    margin-left: auto;
-    margin-right: 0;
+    .navbar .bitcount-single { font-size: 24px; }
+    .my-btn { width: 44px; height: 44px; }
+    .material-symbols-rounded { font-size: 28px; }
+    main { padding: 0 16px; padding-bottom: 100px; }
+    .search-bar { bottom: 18px; height: 55px; padding-left: 18px; }
+    .search-bar button { width: 40px; height: 40px; }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .album-item > img { height: 160px; }
+    .brand-logo-btn, .brand-logo-btn .logo { width: 44px; height: 44px; }
+    .navbar.menu-open .brand-menu { height: 40px; width: 125px; left: 10px; }
+    .brand-menu { top: 50%; transform: translateY(-50%); }
+    .menu-icon-btn { width: 36px; height: 36px; }
 }
 
 
