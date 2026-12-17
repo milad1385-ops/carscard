@@ -541,6 +541,19 @@ body.light-mode .menu-icon-btn { color: #111; background: rgba(0,0,0,.05); }
     transform: translateY(-32px) translateX(15px) !important;
 }
 
+.country-bar {
+    margin-top: -30px;
+    transform: none;
+}
+
+a.album-item,
+a.album-item:visited,
+a.album-item:hover,
+a.album-item:active {
+    color: inherit;
+    text-decoration: none;
+}
+
     </style>
 </head>
 
@@ -629,13 +642,15 @@ body.light-mode .menu-icon-btn { color: #111; background: rgba(0,0,0,.05); }
 
     <div class="gallery-grid">
 
-        <div class="album-item" data-country="Germany">
+        <a href="/carscard/BMW/" class="album-item" data-country="Germany">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuuKECzX97-7qofdpEqi7DWsMgxHlc7CkclDBU0u4hcjOzb6XGkrKZP34&s=10" alt="BMW">
+
             <div class="car-title">
-        <h3 data-fa="بی ام وه" data-en="BMW">BMW</h3>
-        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/3840px-BMW.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="BMW Logo">
-        </div>
-        </div>
+                <h3 data-fa="بی ام وه" data-en="BMW">BMW</h3>
+
+                <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/3840px-BMW.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="BMW Logo">
+            </div>
+        </a>
 
         <div class="album-item" data-country="Germany">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWKm6sAEuQ0qPM9Z0U0C9kSHhIizww-nav_wTmoa5uHyVxDM5Q8YwMv_pz&s=10" alt="Porsche">
