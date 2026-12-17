@@ -606,6 +606,33 @@ a.album-item:active {
     opacity: 0.7;
 }
 
+/* BMW heading - Light Mode */
+body.light-mode .brand-heading {
+    color: #111 !important;
+
+    text-shadow:
+        0 0 5px rgba(0, 0, 0, 0.7),
+        0 0 12px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(0, 0, 0, 0.3);
+
+    animation: bmwGlowLight 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes bmwGlowLight {
+    from {
+        text-shadow:
+            0 0 5px rgba(0, 0, 0, 0.3),
+            0 0 12px rgba(0, 0, 0, 0.2);
+    }
+
+    to {
+        text-shadow:
+            0 0 8px rgba(0, 0, 0, 0.8),
+            0 0 20px rgba(0, 0, 0, 0.6),
+            0 0 35px rgba(0, 0, 0, 0.4);
+    }
+}
+
     </style>
 </head>
 
@@ -696,6 +723,14 @@ a.album-item:active {
         </div>
 
         <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFJxRPSKTVBbS2V3EdW4Yi6Yxs3LqKHwYU8QyVdIL0dw&s=10" alt="BMW M8">
+            <div class="car-title">
+            <h3 data-fa="M1" data-en="M1">M1</h3>
+        <span class="car-date" data-search-ignore>1979</span>
+        </div>
+        </div>
+
+        <div class="album-item">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREYQnR3UHFQtve7avKpjuMmdgDtGgm9GLuas9Re1IxMA&s=10" alt="BMW M2">
             <div class="car-title">
             <h3 data-fa="M2" data-en="M2">M2</h3>
@@ -727,291 +762,19 @@ a.album-item:active {
         </div>
         </div>
 
-        <div class="album-item" data-country="Italy">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwBqUK96OmAumSTqPN1sf2PPQsuz3i8UtFBxjgqg-Q5n8pRrUO5yk77lo&s=10" alt="Lamborgini">
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwBqUK96OmAumSTqPN1sf2PPQsuz3i8UtFBxjgqg-Q5n8pRrUO5yk77lo&s=10" alt="BMW M6">
             <div class="car-title">
             <h3 data-fa="M6" data-en="M6">M6</h3>
         <span class="car-date" data-search-ignore>2012</span>
         </div>
         </div>
 
-        <div class="album-item" data-country="Italy">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQex1xwJBcvqaiiklLr_ZeGkxdFI40nLITwG11azoij6qdywq5lcDTershD&s=10" alt="Ferrari">
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2QwBaZuPw709mojl2aNnKy5U8v0XAno8qaHbTjJHQLw&s=10" alt="BMW M8">
             <div class="car-title">
-            <h3 data-fa="فراری" data-en="Ferrari">Ferrari</h3>
-        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/sco/thumb/d/d1/Ferrari-Logo.svg/500px-Ferrari-Logo.svg.png?utm_source=sco.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Ferrari Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="UK">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXTPD0oM3VBa4pRQ0huUH3kao6X57oLhaxJL83-y9TtQ&s=10" alt="Aston Martin">
-            <div class="car-title">
-            <h3 data-fa="استون مارتین" data-en="Aston Martin" style="transform: translateX(-10px);">Aston Martin</h3>
-        <img class="car-logo aston-martin-logo" src="https://logos-world.net/wp-content/uploads/2021/03/Aston-Martin-Logo-2021-present.png" alt="Aston Martin Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Japan">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeM0Q0ovWyJrvvgmDvFJuYUlwHsWwqc44T0jkoPyXzzxrunkzOZ0qcpNg&s=10" alt="Toyota">
-            <div class="car-title">
-            <h3 data-fa="تویوتا" data-en="Toyota">Toyota</h3>
-        <img class="car-logo toyota-logo" src="https://pluspng.com/img-png/toyota-logo-png-400.png" alt="Toyota Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Japan">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDI4BS36mjG0igPUHIuNsGLBFYCD0fcYq7n5xt-ldJemBxUZoJaOLpdEAB&s=10" alt="Mitsubishi">
-            <div class="car-title">
-            <h3 data-fa="میتسوبیشی" data-en="Mitsubishi">Mitsubishi</h3>
-        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Mitsubishi_logo.svg/3840px-Mitsubishi_logo.svg.png?utm_source=fa.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Mitsubishi Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Japan">
-            <img src="https://strapi.aimlogic.com/media/2024/Subaru/Impreza/2024SubaruImpreza-exterior-01.jpg" alt="Subaru">
-            <div class="car-title">
-            <h3 data-fa="سوبارو" data-en="Subaru">Subaru</h3>
-        <img class="car-logo subaru-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Subaru_logo_%28transparent%29.svg/1280px-Subaru_logo_%28transparent%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Subaru Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Sweden">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYdhwT654FB8_yvI21MJICL8N5Oifje5No4h5amXIY_lZbPnFzSg_j9HBt&s=10" alt="Volvo">
-            <div class="car-title">
-            <h3 data-fa="ولوو" data-en="Volvo">Volvo</h3>
-        <img class="car-logo volvo-logo" src="https://raw.githubusercontent.com/milad1385-ops/Photos_me/9d78cfbd8db4bba13cfff9cfdc3e0a8832d48708/InShot_20261204_151210802.png" alt="Volvo Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="USA">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEW0Q5ka-8zXJtBXJZk7sayND3D6PzNTqb8PrbWUB17r0EpjJM4z5IThpY&s=10" alt="Tesla">
-            <div class="car-title">
-            <h3 data-fa="تسلا" data-en="Tesla">Tesla</h3>
-        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Tesla_T_symbol.svg/960px-Tesla_T_symbol.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Tesla Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Germany">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIt86YHpgCarZpSrmiYO3uTR_rugzi0H7vR-qK9bkifJxnmogGDdUT1qs8&s=10" alt="Volkswagen">
-            <div class="car-title">
-            <h3 data-fa="فولکس واگن" data-en="Volkswagen">Volkswagen</h3>
-        <img class="car-logo volkswagen-logo" src="https://listcarbrands.com/wp-content/uploads/2015/10/Volkswagen-Logo-1995.png" alt="Volkswagen Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="USA">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfumO8dBgSKENGBa9UWu55qVS-Q2Qoa6_y32vTrqVDmzBAl2Z18eQUHxUS&s=10" alt="Dodge">
-            <div class="car-title">
-            <h3 data-fa="داج" data-en="Dodge">Dodge</h3>
-        <img class="car-logo dodge-logo" src="https://1000logos.net/wp-content/uploads/2018/04/Dodge-Logo-2010.png" alt="Dodge Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="USA">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIciQkdcOQRskJBf94-fQ_TfWOm965j0hGb7au5mx9eA&s=10" alt="Chevrolet">
-            <div class="car-title">
-            <h3 data-fa="شورولت" data-en="Chevrolet">Chevrolet</h3>
-        <img class="car-logo chevrolet-logo" src="https://freepngimg.com/thumb/chevrolet/23972-9-chevrolet-logo-file.png" alt="Chevrolet Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="France">
-            <img src="https://imgcdn.zigwheels.my/large/gallery/exterior/35/2089/peugeot-408-2024-42443.jpg" alt="Peugeot">
-            <div class="car-title">
-            <h3 data-fa="پژو" data-en="Peugeot">Peugeot</h3>
-        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/Peugeot_2021_Logo.svg/1280px-Peugeot_2021_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Peugeot Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="South Korea">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Vu0NBDfwwrRYwC0eCgGx5yBPE3DCBRqNh1VZWD_QuQ&s=10" alt="Hyundai">
-            <div class="car-title">
-            <h3 data-fa="هیوندای" data-en="Hyundai">Hyundai</h3>
-        <img class="car-logo hyundai-logo" src="https://logos-world.net/wp-content/uploads/2021/03/Hyundai-Logo.png" alt="Hyundai Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="China">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTlpegn3xiKIv-ztdWbybuX5VcukRuQKN14jkBlSu1B95JjWk0iNDSX6q7&s=10" alt="BYD">
-            <div class="car-title">
-            <h3 data-fa="بی وای دی" data-en="BYD">BYD</h3>
-        <img class="car-logo byd-logo" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/BYD_Auto_2022_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="BYD Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="South Korea">
-            <img src="https://autopapa.ge/system/car/photos/009/245/187/medium.jpg?1779132491" alt="KIA">
-            <div class="car-title">
-            <h3 data-fa="کیا" data-en="KIA">KIA</h3>
-        <img class="car-logo kia-logo" src="https://cdn.shopify.com/s/files/1/0654/5283/4889/files/2_e2db6726-3333-4931-ac93-6cc71c593169.png?v=1769664760" alt="KIA Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Germany">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7rRgSlC6aOBAxAvPdm13Ti0cotAFwHyr2CnqMN0CTBcUj-jtUjscTN6e3&s=10" alt="Audi">
-            <div class="car-title">
-            <h3 data-fa="آئودی" data-en="Audi">Audi</h3>
-        <img class="car-logo audi-logo" src="https://makerworld.bblmw.com/makerworld/model/US8ec7b571d2726d/design/2025-03-23_23aae48e33ffe.png?x-oss-process=image/resize,w_1000/format,webp" alt="Audi Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Japan">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0dtlslRh1nbFug8-EvIYNNh6T24WbLSCMat3KrqesB_8AatN-jvNbWfzo&s=10" alt="Lexus">
-            <div class="car-title">
-            <h3 data-fa="لکسوز" data-en="Lexus">Lexus</h3>
-        <img class="car-logo lexus-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/b4/LexusLogoDileo.png?utm_source=fa.wikipedia.org&utm_campaign=index&utm_content=original" alt="Lexus Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Japan">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlxuHp9H6h6yDGy9P_eMYuqyYwnr1-r_dZJxlp8X_mA41ayuR-oUDpglY&s=10" alt="Nissan">
-            <div class="car-title">
-            <h3 data-fa="نیسان" data-en="Nissan">Nissan</h3>
-        <img class="car-logo nissan-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Nissan_logo_2001.svg/960px-Nissan_logo_2001.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20260211152318" alt="Nissan Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="UK">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFfPyoWtFuSXNdCrpXWHksTx1EuUL94HHYVDO5563T5acWpz1eupcTqMl6&s=10" alt="Land Rover">
-            <div class="car-title">
-            <h3 data-fa="لندروور" data-en="Land Rover">Land Rover</h3>
-        <img class="car-logo land-rover-logo" src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/LandRover.svg/3840px-LandRover.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Land Rover Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Sweden">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQskUgHXDFb68D5Jpmi4piAlirl-72F1A3EDIaVPMAWlW3_CcC6-gXsHoE&s=10" alt="Koenigsegg">
-            <div class="car-title">
-            <h3 data-fa="کونینگ زگ" data-en="Koenigsegg">Koenigsegg</h3>
-        <img class="car-logo" src="https://lh5.googleusercontent.com/proxy/Y1t9OO3_-Q3DSkzQwE-zs3ZykcuazNU7BdJ4PHij_UDnchkM0ccsVd1elRhQZmpDe44Uz3ao_6dFnIQTLX9tBB5RHZg" alt="Koenigsegg Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Italy">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlocTIFcjhSpXA2Z2qccxlYlkQ5nOHovLpevkh3LbRiJ0ZzgV37em4aWA&s=10" alt="Pagani">
-            <div class="car-title">
-            <h3 data-fa="پاگانی" data-en="Pagani">Pagani</h3>
-        <img class="car-logo pagani-logo" src="https://inspirauto.fr/Logo/logo-Pagani.png" alt="Pagani Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Japan">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQLw33Gzl6QN0F-7-EVeMmHwfUKpbcPKYNGNDfGUjXuqLHh6cXGxMFsJY&s=10" alt="Honda">
-            <div class="car-title">
-            <h3 data-fa="هندا" data-en="Honda">Honda</h3>
-        <img class="car-logo honda-logo" src="https://freepngimg.com/thumb/car_logo/10-honda-car-logo-png-brand-image.png" alt="Honda Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="USA">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhpnGqtkrINonxKrKniTndpQcWoGEG4ZWl7brQ2ozqjhLV--QHodtaoLE&s=10" alt="Jeep">
-            <div class="car-title">
-            <h3 data-fa="جیپ" data-en="Jeep">Jeep</h3>
-        <img class="car-logo jeep-logo" src="https://fcabrandprotection.com/assets/images/trademarks/Jeep.png" alt="Jeep Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Japan">
-            <img src="https://www.mazdausa.com/adobe/dynamicmedia/deliver/dm-aid--544557f0-f4a7-48ff-9464-351b50e13b8e/hero.jpg?preferwebp=true&quality=82" alt="Mazda">
-            <div class="car-title">
-            <h3 data-fa="مزدا" data-en="Mazda">Mazda</h3>
-        <img class="car-logo mazda-logo" src="https://logos-world.net/wp-content/uploads/2020/05/Mazda-Logo.png" alt="Mazda Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Italy">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ74I70dR3DlUG3DicOS65jupiSc5gWoLbEoEjSNJTV-wKKWDF2qqrFEfU&s=10" alt="Alfa Romeo">
-            <div class="car-title">
-            <h3 data-fa="آلفارومئو" data-en="Alfa Romeo">Alfa Romeo</h3>
-        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/de/thumb/c/c7/Alfa_Romeo_2015.svg/3840px-Alfa_Romeo_2015.svg.png?utm_source=de.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Alfa Romeo Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="UK">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR26qOBJQ1vB7sdTasiAGMc53ajwuBEJOXWtI9LShaaByZjBs90Axoy2JI&s=10" alt="Bentley">
-            <div class="car-title">
-            <h3 data-fa="بنتلی" data-en="Bentley">Bentley</h3>
-        <img class="car-logo bentley-logo" src="https://upload.wikimedia.org/wikipedia/commons/6/69/Bentley.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="Bentley Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="UK">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2JZj_lyD1QS4a5TFPFbz9zL6pmozXzrpoVZ3BmRYQMw&s=10" alt="Rolls Royce">
-            <div class="car-title">
-            <h3 data-fa="رولزرویس" data-en="Rolls Royce">Rolls Royce</h3>
-        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Rolls-Royce_Motors_emblem.svg/330px-Rolls-Royce_Motors_emblem.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Rolls Royce Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="USA">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU8y5qPSvK0HZznh9krvoal4O4hdnU-LeMK_j7KxJAVLQZYVc-M5UHJwZP&s=10" alt="Cadillac">
-            <div class="car-title">
-            <h3 data-fa="کادیلاک" data-en="Cadillac">Cadillac</h3>
-        <img class="car-logo cadillac-logo" src="https://logos-world.net/wp-content/uploads/2021/03/Cadillac-Logo.png" alt="Cadillac Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Italy">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLOTvFA1gfUMz8eUJlXG5GW4ocmeFMRQ--wHcjOKXZSDuAISZHtpuvrbvK&s=10" alt="Fiat">
-            <div class="car-title">
-            <h3 data-fa="فیات" data-en="Fiat">Fiat</h3>
-        <img class="car-logo" src="https://static.wikia.nocookie.net/worldofcarsdrivein/images/3/30/Logo_fiat.gif/revision/latest?cb=20140412214458" alt="Fiat Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Italy">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmHwKowX6WQLpjHw2K8FaeqdqDaERRVxYntUxfeJcGQA&s=10" alt="Jaguar">
-            <div class="car-title">
-            <h3 data-fa="جگوار" data-en="Jaguar">Jaguar</h3>
-        <img class="car-logo jaguar-logo" src="https://dl.becharkh.com/user_files/itemImg/images/car/1691985080.jaguar.webp" alt="Jaguar Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="USA">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReNz8ogNwM_FdlLrr-wWS4XjG-SDUwaNrtQur3PJR1MR8e4kP3hbec5Ko&s=10" alt="Ford">
-            <div class="car-title">
-            <h3 data-fa="فورد" data-en="Ford">Ford</h3>
-        <img class="car-logo ford-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Ford_Motor_Company_Logo.svg/3840px-Ford_Motor_Company_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Ford Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="Italy">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw3MPeZXiDaq2Dtdg1dsNrtk3Qj57846wz5sIxg5RKXQ&s=10" alt="Maserati">
-            <div class="car-title">
-            <h3 data-fa="مازراتی" data-en="Maserati">Maserati</h3>
-        <img class="car-logo" src="https://pngimg.com/uploads/maserati/maserati_PNG2.png" alt="Maserati Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="UK">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdjk1vRQK_xPR55O_W1hnWRZ0z3bcVqRGoM9J9ZBhSWAd6VEllvVLpezi9&s=10" alt="Lotus">
-            <div class="car-title">
-            <h3 data-fa="لوتوس" data-en="Lotus">Lotus</h3>
-        <img class="car-logo lotus-logo" src="https://logos-world.net/wp-content/uploads/2021/09/Lotus-Logo-2010-2019.png" alt="Lotus Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="UK">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvnV19se_YzPx1CwBCsujMQ5Ns28V9Z4gt9uJvXzGpTYfeDI_MrJ1RdC61&s=10" alt="Mini">
-            <div class="car-title">
-            <h3 data-fa="مینی" data-en="Mini">Mini</h3>
-        <img class="car-logo mini-logo" src="https://logos-world.net/wp-content/uploads/2021/04/Mini-Logo-2001-2018.png" alt="Mini Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="France">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRffH6LXVG7Sozk-ATkck-pPDtriGFj1dcYXH5vZGF0SxpSaXSBKt8VmZX_&s=10" alt="Renault">
-            <div class="car-title">
-            <h3 data-fa="رنو" data-en="Renault">Renault</h3>
-        <img class="car-logo renault-logo" src="https://freepngimg.com/thumb/renault/125959-renault-logo.png" alt="Renault Logo">
-        </div>
-        </div>
-
-        <div class="album-item" data-country="France">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP0crWXMd0-r6djAfw16sv_nj8gJenbTsqW9IJiBRWNukxMIsWovL8HmTm&s=10" alt="Citroen">
-            <div class="car-title">
-            <h3 data-fa="سیتروئن" data-en="Citroen">Citroen</h3>
-        <img class="car-logo" src="https://pngimg.com/uploads/car_logo/car_logo_PNG1636.png" alt="Citroen Logo">
+            <h3 data-fa="M8" data-en="M8">M8</h3>
+        <span class="car-date" data-search-ignore>2020</span>
         </div>
         </div>
 
